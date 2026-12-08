@@ -1,0 +1,3610 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "caption-hall",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "expected_epoch": 0,
+      "expires": 200,
+      "role": "coordinator",
+      "channels": [
+        "audience-help"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-caption-languages",
+    "data": {
+      "shelf": "caption-hall",
+      "languages": [
+        {
+          "language": "zh-cn",
+          "name": "简体中文"
+        },
+        {
+          "language": "en",
+          "name": "English"
+        },
+        {
+          "language": "ja",
+          "name": "日本語"
+        },
+        {
+          "language": "ko",
+          "name": "한국어"
+        },
+        {
+          "language": "fr",
+          "name": "Français"
+        },
+        {
+          "language": "de",
+          "name": "Deutsch"
+        },
+        {
+          "language": "es",
+          "name": "Español"
+        },
+        {
+          "language": "ru",
+          "name": "Русский"
+        }
+      ]
+    },
+    "expect": {
+      "count": 8
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "caption-hall",
+      "edition": "opening-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-remote",
+          "record": {
+            "heading": "简体中文 changing-language open (remote)",
+            "quotation": "按遥控器上的字幕键（CC）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按遥控器上的字幕键（CC）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-touch",
+          "record": {
+            "heading": "简体中文 changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-wheel",
+          "record": {
+            "heading": "简体中文 changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-remote",
+          "record": {
+            "heading": "简体中文 changing-language select (remote)",
+            "quotation": "用方向键选择简体中文。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键选择简体中文。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-touch",
+          "record": {
+            "heading": "简体中文 changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-wheel",
+          "record": {
+            "heading": "简体中文 changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-remote",
+          "record": {
+            "heading": "简体中文 changing-language confirm (remote)",
+            "quotation": "按遥控器中间的确认键保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按遥控器中间的确认键保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-touch",
+          "record": {
+            "heading": "简体中文 changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-wheel",
+          "record": {
+            "heading": "简体中文 changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-restoring-captions-open-generic",
+          "record": {
+            "heading": "简体中文 restoring-captions open (generic)",
+            "quotation": "打开字幕开关。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "打开字幕开关。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-restoring-captions-enable-generic",
+          "record": {
+            "heading": "简体中文 restoring-captions enable (generic)",
+            "quotation": "把字幕切回显示状态。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "把字幕切回显示状态。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "简体中文 restoring-captions confirm (generic)",
+            "quotation": "确认字幕恢复。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "确认字幕恢复。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-open-remote",
+          "record": {
+            "heading": "English changing-language open (remote)",
+            "quotation": "Press the caption (CC) key on the remote.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Press the caption (CC) key on the remote.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-open-touch",
+          "record": {
+            "heading": "English changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-open-wheel",
+          "record": {
+            "heading": "English changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-select-remote",
+          "record": {
+            "heading": "English changing-language select (remote)",
+            "quotation": "Use the arrow keys to choose English.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Use the arrow keys to choose English.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-select-touch",
+          "record": {
+            "heading": "English changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-select-wheel",
+          "record": {
+            "heading": "English changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-confirm-remote",
+          "record": {
+            "heading": "English changing-language confirm (remote)",
+            "quotation": "Press the center OK key on the remote to save.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Press the center OK key on the remote to save.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-confirm-touch",
+          "record": {
+            "heading": "English changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-confirm-wheel",
+          "record": {
+            "heading": "English changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-restoring-captions-open-generic",
+          "record": {
+            "heading": "English restoring-captions open (generic)",
+            "quotation": "Turn on the captions switch.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Turn on the captions switch.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-restoring-captions-enable-generic",
+          "record": {
+            "heading": "English restoring-captions enable (generic)",
+            "quotation": "Switch captions back on.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "Switch captions back on.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "English restoring-captions confirm (generic)",
+            "quotation": "Confirm that captions are restored.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Confirm that captions are restored.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-open-remote",
+          "record": {
+            "heading": "日本語 changing-language open (remote)",
+            "quotation": "リモコンの字幕（CC）ボタンを押します。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "リモコンの字幕（CC）ボタンを押します。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-open-touch",
+          "record": {
+            "heading": "日本語 changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-open-wheel",
+          "record": {
+            "heading": "日本語 changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-select-remote",
+          "record": {
+            "heading": "日本語 changing-language select (remote)",
+            "quotation": "方向キーで日本語を選びます。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "方向キーで日本語を選びます。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-select-touch",
+          "record": {
+            "heading": "日本語 changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-select-wheel",
+          "record": {
+            "heading": "日本語 changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-confirm-remote",
+          "record": {
+            "heading": "日本語 changing-language confirm (remote)",
+            "quotation": "リモコンの中央 OK ボタンで保存します。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "リモコンの中央 OK ボタンで保存します。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-confirm-touch",
+          "record": {
+            "heading": "日本語 changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-changing-language-confirm-wheel",
+          "record": {
+            "heading": "日本語 changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-restoring-captions-open-generic",
+          "record": {
+            "heading": "日本語 restoring-captions open (generic)",
+            "quotation": "日本語 restoring-captions open step 1",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "日本語 restoring-captions open step 1",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-restoring-captions-enable-generic",
+          "record": {
+            "heading": "日本語 restoring-captions enable (generic)",
+            "quotation": "日本語 restoring-captions enable step 2",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "日本語 restoring-captions enable step 2",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ja-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "日本語 restoring-captions confirm (generic)",
+            "quotation": "日本語 restoring-captions confirm step 3",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ja",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "日本語 restoring-captions confirm step 3",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-open-remote",
+          "record": {
+            "heading": "한국어 changing-language open (remote)",
+            "quotation": "리모컨의 자막(CC) 버튼을 누르세요.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "리모컨의 자막(CC) 버튼을 누르세요.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-open-touch",
+          "record": {
+            "heading": "한국어 changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-open-wheel",
+          "record": {
+            "heading": "한국어 changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-select-remote",
+          "record": {
+            "heading": "한국어 changing-language select (remote)",
+            "quotation": "방향키로 한국어를 선택하세요.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "방향키로 한국어를 선택하세요.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-select-touch",
+          "record": {
+            "heading": "한국어 changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-select-wheel",
+          "record": {
+            "heading": "한국어 changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-confirm-remote",
+          "record": {
+            "heading": "한국어 changing-language confirm (remote)",
+            "quotation": "리모컨 중앙 확인 키로 저장하세요.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "리모컨 중앙 확인 키로 저장하세요.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-confirm-touch",
+          "record": {
+            "heading": "한국어 changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-changing-language-confirm-wheel",
+          "record": {
+            "heading": "한국어 changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-restoring-captions-open-generic",
+          "record": {
+            "heading": "한국어 restoring-captions open (generic)",
+            "quotation": "한국어 restoring-captions open step 1",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "한국어 restoring-captions open step 1",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-restoring-captions-enable-generic",
+          "record": {
+            "heading": "한국어 restoring-captions enable (generic)",
+            "quotation": "한국어 restoring-captions enable step 2",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "한국어 restoring-captions enable step 2",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ko-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "한국어 restoring-captions confirm (generic)",
+            "quotation": "한국어 restoring-captions confirm step 3",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ko",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "한국어 restoring-captions confirm step 3",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-open-remote",
+          "record": {
+            "heading": "Français changing-language open (remote)",
+            "quotation": "Appuyez sur la touche sous-titres (CC) de la télécommande.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Appuyez sur la touche sous-titres (CC) de la télécommande.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-open-touch",
+          "record": {
+            "heading": "Français changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-open-wheel",
+          "record": {
+            "heading": "Français changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-select-remote",
+          "record": {
+            "heading": "Français changing-language select (remote)",
+            "quotation": "Utilisez les flèches pour choisir le français.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Utilisez les flèches pour choisir le français.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-select-touch",
+          "record": {
+            "heading": "Français changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-select-wheel",
+          "record": {
+            "heading": "Français changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-confirm-remote",
+          "record": {
+            "heading": "Français changing-language confirm (remote)",
+            "quotation": "Appuyez sur la touche OK centrale de la télécommande pour enregistrer.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Appuyez sur la touche OK centrale de la télécommande pour enregistrer.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-confirm-touch",
+          "record": {
+            "heading": "Français changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-changing-language-confirm-wheel",
+          "record": {
+            "heading": "Français changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-restoring-captions-open-generic",
+          "record": {
+            "heading": "Français restoring-captions open (generic)",
+            "quotation": "Français restoring-captions open step 1",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Français restoring-captions open step 1",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-restoring-captions-enable-generic",
+          "record": {
+            "heading": "Français restoring-captions enable (generic)",
+            "quotation": "Français restoring-captions enable step 2",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "Français restoring-captions enable step 2",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "fr-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "Français restoring-captions confirm (generic)",
+            "quotation": "Français restoring-captions confirm step 3",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "fr",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Français restoring-captions confirm step 3",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-open-remote",
+          "record": {
+            "heading": "Deutsch changing-language open (remote)",
+            "quotation": "Drücken Sie die Untertitel-Taste (CC) auf der Fernbedienung.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Drücken Sie die Untertitel-Taste (CC) auf der Fernbedienung.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-open-touch",
+          "record": {
+            "heading": "Deutsch changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-open-wheel",
+          "record": {
+            "heading": "Deutsch changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-select-remote",
+          "record": {
+            "heading": "Deutsch changing-language select (remote)",
+            "quotation": "Wählen Sie mit den Pfeiltasten Deutsch aus.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Wählen Sie mit den Pfeiltasten Deutsch aus.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-select-touch",
+          "record": {
+            "heading": "Deutsch changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-select-wheel",
+          "record": {
+            "heading": "Deutsch changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-confirm-remote",
+          "record": {
+            "heading": "Deutsch changing-language confirm (remote)",
+            "quotation": "Drücken Sie die mittlere OK-Taste der Fernbedienung zum Speichern.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Drücken Sie die mittlere OK-Taste der Fernbedienung zum Speichern.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-confirm-touch",
+          "record": {
+            "heading": "Deutsch changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-changing-language-confirm-wheel",
+          "record": {
+            "heading": "Deutsch changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-restoring-captions-open-generic",
+          "record": {
+            "heading": "Deutsch restoring-captions open (generic)",
+            "quotation": "Deutsch restoring-captions open step 1",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Deutsch restoring-captions open step 1",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-restoring-captions-enable-generic",
+          "record": {
+            "heading": "Deutsch restoring-captions enable (generic)",
+            "quotation": "Deutsch restoring-captions enable step 2",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "Deutsch restoring-captions enable step 2",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "de-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "Deutsch restoring-captions confirm (generic)",
+            "quotation": "Deutsch restoring-captions confirm step 3",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "de",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Deutsch restoring-captions confirm step 3",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-open-remote",
+          "record": {
+            "heading": "Español changing-language open (remote)",
+            "quotation": "Pulse la tecla de subtítulos (CC) del mando a distancia.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Pulse la tecla de subtítulos (CC) del mando a distancia.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-open-touch",
+          "record": {
+            "heading": "Español changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-open-wheel",
+          "record": {
+            "heading": "Español changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-select-remote",
+          "record": {
+            "heading": "Español changing-language select (remote)",
+            "quotation": "Use las flechas para elegir español.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Use las flechas para elegir español.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-select-touch",
+          "record": {
+            "heading": "Español changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-select-wheel",
+          "record": {
+            "heading": "Español changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-confirm-remote",
+          "record": {
+            "heading": "Español changing-language confirm (remote)",
+            "quotation": "Pulse la tecla OK central del mando para guardar.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Pulse la tecla OK central del mando para guardar.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-confirm-touch",
+          "record": {
+            "heading": "Español changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-changing-language-confirm-wheel",
+          "record": {
+            "heading": "Español changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-restoring-captions-open-generic",
+          "record": {
+            "heading": "Español restoring-captions open (generic)",
+            "quotation": "Español restoring-captions open step 1",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Español restoring-captions open step 1",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-restoring-captions-enable-generic",
+          "record": {
+            "heading": "Español restoring-captions enable (generic)",
+            "quotation": "Español restoring-captions enable step 2",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "Español restoring-captions enable step 2",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "es-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "Español restoring-captions confirm (generic)",
+            "quotation": "Español restoring-captions confirm step 3",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "es",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Español restoring-captions confirm step 3",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-open-remote",
+          "record": {
+            "heading": "Русский changing-language open (remote)",
+            "quotation": "Нажмите кнопку субтитров (CC) на пульте.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Нажмите кнопку субтитров (CC) на пульте.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-open-touch",
+          "record": {
+            "heading": "Русский changing-language open (touch)",
+            "quotation": "在屏幕菜单中轻点“字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在屏幕菜单中轻点“字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-open-wheel",
+          "record": {
+            "heading": "Русский changing-language open (wheel)",
+            "quotation": "转动手轮调出字幕菜单。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "转动手轮调出字幕菜单。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-select-remote",
+          "record": {
+            "heading": "Русский changing-language select (remote)",
+            "quotation": "Стрелками выберите русский язык.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Стрелками выберите русский язык.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-select-touch",
+          "record": {
+            "heading": "Русский changing-language select (touch)",
+            "quotation": "在语言列表中轻点目标语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "在语言列表中轻点目标语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-select-wheel",
+          "record": {
+            "heading": "Русский changing-language select (wheel)",
+            "quotation": "转动手轮选择语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "转动手轮选择语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-confirm-remote",
+          "record": {
+            "heading": "Русский changing-language confirm (remote)",
+            "quotation": "Нажмите центральную кнопку OK на пульте, чтобы сохранить.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Нажмите центральную кнопку OK на пульте, чтобы сохранить.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-confirm-touch",
+          "record": {
+            "heading": "Русский changing-language confirm (touch)",
+            "quotation": "轻点屏幕上的“确认”保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "轻点屏幕上的“确认”保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-changing-language-confirm-wheel",
+          "record": {
+            "heading": "Русский changing-language confirm (wheel)",
+            "quotation": "按下手轮确认保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按下手轮确认保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-restoring-captions-open-generic",
+          "record": {
+            "heading": "Русский restoring-captions open (generic)",
+            "quotation": "Русский restoring-captions open step 1",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Русский restoring-captions open step 1",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-restoring-captions-enable-generic",
+          "record": {
+            "heading": "Русский restoring-captions enable (generic)",
+            "quotation": "Русский restoring-captions enable step 2",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "Русский restoring-captions enable step 2",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "ru-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "Русский restoring-captions confirm (generic)",
+            "quotation": "Русский restoring-captions confirm step 3",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "ru",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Русский restoring-captions confirm step 3",
+            "track": "evening-guide"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 96,
+      "rejected": []
+    }
+  },
+  {
+    "action": "publish-caption-guide-layouts",
+    "data": {
+      "shelf": "caption-hall",
+      "edition": "opening-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "changed": true
+    }
+  },
+  {
+    "action": "list-caption-languages",
+    "data": {
+      "shelf": "caption-hall"
+    },
+    "expect": {
+      "count": 8,
+      "activated_count": 0,
+      "all_complete": true,
+      "shelf_active": "opening-edition"
+    }
+  },
+  {
+    "action": "find-caption-control-playbook",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "channel": "audience-help",
+      "query": {
+        "words": "caption language remote",
+        "venue": "dawn-studio",
+        "screen": "seat-lcd7",
+        "control": "remote",
+        "stage": "changing-language",
+        "locale": "en",
+        "languages": [],
+        "firmware": 26
+      }
+    },
+    "expect": {
+      "edition": "opening-edition",
+      "decision": {
+        "state": "self_service_path",
+        "issuable": true,
+        "locale": "en",
+        "track": "evening-guide",
+        "fallback": false,
+        "instructions": [
+          {
+            "step": "open",
+            "instruction": "Press the caption (CC) key on the remote."
+          },
+          {
+            "step": "select",
+            "instruction": "Use the arrow keys to choose English."
+          },
+          {
+            "step": "confirm",
+            "instruction": "Press the center OK key on the remote to save."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "open-caption-layout-file",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "channel": "audience-help",
+      "query": {
+        "words": "caption language remote",
+        "venue": "dawn-studio",
+        "screen": "seat-lcd7",
+        "control": "remote",
+        "stage": "changing-language",
+        "locale": "en",
+        "languages": [],
+        "firmware": 26
+      },
+      "file": "en-question-file"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "self_service_path",
+        "issuable": true,
+        "locale": "en",
+        "track": "evening-guide",
+        "fallback": false,
+        "instructions": [
+          {
+            "step": "open",
+            "instruction": "Press the caption (CC) key on the remote."
+          },
+          {
+            "step": "select",
+            "instruction": "Use the arrow keys to choose English."
+          },
+          {
+            "step": "confirm",
+            "instruction": "Press the center OK key on the remote to save."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "en-question-file",
+      "actor": "caption-reader",
+      "turn": 1,
+      "copy": "en-receipt-old"
+    },
+    "expect": {
+      "copy": "en-receipt-old",
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "en-question-file",
+      "actor": "caption-reader",
+      "copy": "en-receipt-old"
+    },
+    "expect": {
+      "copy": "en-receipt-old",
+      "status": "issued"
+    }
+  },
+  {
+    "action": "open-caption-layout-file",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "channel": "audience-help",
+      "query": {
+        "words": "字幕 语言 遥控器",
+        "venue": "dawn-studio",
+        "screen": "seat-lcd7",
+        "control": "remote",
+        "stage": "changing-language",
+        "locale": "zh-cn",
+        "languages": [],
+        "firmware": 26
+      },
+      "file": "zh-question-file"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "self_service_path",
+        "issuable": true,
+        "locale": "zh-cn",
+        "track": "evening-guide",
+        "fallback": false,
+        "instructions": [
+          {
+            "step": "open",
+            "instruction": "按遥控器上的字幕键（CC）。"
+          },
+          {
+            "step": "select",
+            "instruction": "用方向键选择简体中文。"
+          },
+          {
+            "step": "confirm",
+            "instruction": "按遥控器中间的确认键保存。"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "zh-question-file",
+      "actor": "caption-reader",
+      "turn": 1,
+      "copy": "zh-receipt-old"
+    },
+    "expect": {
+      "copy": "zh-receipt-old",
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "zh-question-file",
+      "actor": "caption-reader",
+      "copy": "zh-receipt-old"
+    },
+    "expect": {
+      "copy": "zh-receipt-old",
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "caption-hall",
+      "edition": "en-corrected-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-open-remote",
+          "record": {
+            "heading": "English changing-language open (remote)",
+            "quotation": "Press the CC key on your remote to open the caption menu.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Press the CC key on your remote to open the caption menu.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-open-touch",
+          "record": {
+            "heading": "English changing-language open (touch)",
+            "quotation": "Press the CC key on your touch screen to open the caption menu.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Press the CC key on your touch screen to open the caption menu.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-open-wheel",
+          "record": {
+            "heading": "English changing-language open (wheel)",
+            "quotation": "Press the CC key on your hand wheel to open the caption menu.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Press the CC key on your hand wheel to open the caption menu.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-select-remote",
+          "record": {
+            "heading": "English changing-language select (remote)",
+            "quotation": "Use the arrow buttons to highlight English.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Use the arrow buttons to highlight English.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-select-touch",
+          "record": {
+            "heading": "English changing-language select (touch)",
+            "quotation": "Use the arrow buttons to highlight English.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Use the arrow buttons to highlight English.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-select-wheel",
+          "record": {
+            "heading": "English changing-language select (wheel)",
+            "quotation": "Use the arrow buttons to highlight English.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Use the arrow buttons to highlight English.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-confirm-remote",
+          "record": {
+            "heading": "English changing-language confirm (remote)",
+            "quotation": "Confirm with the on-screen side key (the remote OK key also works).",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Confirm with the on-screen side key (the remote OK key also works).",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-confirm-touch",
+          "record": {
+            "heading": "English changing-language confirm (touch)",
+            "quotation": "Confirm with the on-screen side key (the touch screen OK key also works).",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Confirm with the on-screen side key (the touch screen OK key also works).",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-changing-language-confirm-wheel",
+          "record": {
+            "heading": "English changing-language confirm (wheel)",
+            "quotation": "Confirm with the on-screen side key (the hand wheel OK key also works).",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Confirm with the on-screen side key (the hand wheel OK key also works).",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-restoring-captions-open-generic",
+          "record": {
+            "heading": "English restoring-captions open (generic)",
+            "quotation": "Turn on the caption display switch.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Turn on the caption display switch.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-restoring-captions-enable-generic",
+          "record": {
+            "heading": "English restoring-captions enable (generic)",
+            "quotation": "Choose restore captions on the screen menu.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "Choose restore captions on the screen menu.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "en-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "English restoring-captions confirm (generic)",
+            "quotation": "Confirm once English captions reappear.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Confirm once English captions reappear.",
+            "track": "evening-guide"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 12
+    }
+  },
+  {
+    "action": "check-caption-language-pack",
+    "data": {
+      "shelf": "caption-hall",
+      "language": "en",
+      "edition": "en-corrected-edition"
+    },
+    "expect": {
+      "complete": true,
+      "document_count": 12,
+      "language": "en",
+      "edition": "en-corrected-edition"
+    }
+  },
+  {
+    "action": "enable-caption-language",
+    "data": {
+      "shelf": "caption-hall",
+      "language": "en",
+      "edition": "en-corrected-edition",
+      "expected_edition": "opening-edition"
+    },
+    "expect": {
+      "changed": true,
+      "edition": "en-corrected-edition",
+      "previous_edition": "opening-edition"
+    }
+  },
+  {
+    "action": "find-caption-control-playbook",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "channel": "audience-help",
+      "query": {
+        "words": "caption language remote",
+        "venue": "dawn-studio",
+        "screen": "seat-lcd7",
+        "control": "remote",
+        "stage": "changing-language",
+        "locale": "en",
+        "languages": [],
+        "firmware": 26
+      }
+    },
+    "expect": {
+      "edition": "en-corrected-edition",
+      "decision": {
+        "state": "self_service_path",
+        "issuable": true,
+        "locale": "en",
+        "track": "evening-guide",
+        "fallback": false,
+        "instructions": [
+          {
+            "step": "open",
+            "instruction": "Press the CC key on your remote to open the caption menu."
+          },
+          {
+            "step": "select",
+            "instruction": "Use the arrow buttons to highlight English."
+          },
+          {
+            "step": "confirm",
+            "instruction": "Confirm with the on-screen side key (the remote OK key also works)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "en-question-file",
+      "actor": "caption-reader",
+      "copy": "en-receipt-old"
+    },
+    "error": 410
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "zh-question-file",
+      "actor": "caption-reader",
+      "copy": "zh-receipt-old"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "caption-hall",
+      "edition": "zh-reproof-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-remote",
+          "record": {
+            "heading": "简体中文 changing-language open (remote)",
+            "quotation": "按遥控器上的字幕键打开字幕设置。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按遥控器上的字幕键打开字幕设置。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-touch",
+          "record": {
+            "heading": "简体中文 changing-language open (touch)",
+            "quotation": "按触屏上的字幕键打开字幕设置。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按触屏上的字幕键打开字幕设置。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-wheel",
+          "record": {
+            "heading": "简体中文 changing-language open (wheel)",
+            "quotation": "按手轮上的字幕键打开字幕设置。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按手轮上的字幕键打开字幕设置。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-remote",
+          "record": {
+            "heading": "简体中文 changing-language select (remote)",
+            "quotation": "用方向键高亮“简体中文”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-touch",
+          "record": {
+            "heading": "简体中文 changing-language select (touch)",
+            "quotation": "用方向键高亮“简体中文”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-wheel",
+          "record": {
+            "heading": "简体中文 changing-language select (wheel)",
+            "quotation": "用方向键高亮“简体中文”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-remote",
+          "record": {
+            "heading": "简体中文 changing-language confirm (remote)",
+            "quotation": "按屏幕侧键确认语言（遥控器 OK 键同样有效）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（遥控器 OK 键同样有效）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-touch",
+          "record": {
+            "heading": "简体中文 changing-language confirm (touch)",
+            "quotation": "按屏幕侧键确认语言（触屏 屏幕确认同样有效）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（触屏 屏幕确认同样有效）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-wheel",
+          "record": {
+            "heading": "简体中文 changing-language confirm (wheel)",
+            "quotation": "按屏幕侧键确认语言（手轮 手轮确认同样有效）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（手轮 手轮确认同样有效）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "remove",
+          "document": "zh-cn-restoring-captions-open-generic"
+        },
+        {
+          "operation": "remove",
+          "document": "zh-cn-restoring-captions-enable-generic"
+        },
+        {
+          "operation": "remove",
+          "document": "zh-cn-restoring-captions-confirm-generic"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 12,
+      "rejected": []
+    }
+  },
+  {
+    "action": "check-caption-language-pack",
+    "data": {
+      "shelf": "caption-hall",
+      "language": "zh-cn",
+      "edition": "zh-reproof-edition"
+    },
+    "expect": {
+      "complete": false,
+      "language": "zh-cn",
+      "edition": "zh-reproof-edition",
+      "missing_slots": [
+        "restoring-captions:open",
+        "restoring-captions:enable",
+        "restoring-captions:confirm"
+      ]
+    }
+  },
+  {
+    "action": "enable-caption-language",
+    "data": {
+      "shelf": "caption-hall",
+      "language": "zh-cn",
+      "edition": "zh-reproof-edition"
+    },
+    "error": 422
+  },
+  {
+    "action": "show-caption-language",
+    "data": {
+      "shelf": "caption-hall",
+      "language": "zh-cn"
+    },
+    "expect": {
+      "language": "zh-cn",
+      "edition": "opening-edition",
+      "source": "shelf-active",
+      "activated": false
+    }
+  },
+  {
+    "action": "show-caption-language",
+    "data": {
+      "shelf": "caption-hall",
+      "language": "en"
+    },
+    "expect": {
+      "language": "en",
+      "edition": "en-corrected-edition",
+      "source": "language-rollout",
+      "activated": true
+    }
+  },
+  {
+    "action": "list-caption-languages",
+    "data": {
+      "shelf": "caption-hall"
+    },
+    "expect": {
+      "count": 8,
+      "activated_count": 1
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "caption-hall",
+      "edition": "zh-final-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-remote",
+          "record": {
+            "heading": "简体中文 changing-language open (remote)",
+            "quotation": "按遥控器上的字幕键打开字幕设置。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按遥控器上的字幕键打开字幕设置。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-touch",
+          "record": {
+            "heading": "简体中文 changing-language open (touch)",
+            "quotation": "按触屏上的字幕键打开字幕设置。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按触屏上的字幕键打开字幕设置。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-open-wheel",
+          "record": {
+            "heading": "简体中文 changing-language open (wheel)",
+            "quotation": "按手轮上的字幕键打开字幕设置。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按手轮上的字幕键打开字幕设置。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-remote",
+          "record": {
+            "heading": "简体中文 changing-language select (remote)",
+            "quotation": "用方向键高亮“简体中文”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-touch",
+          "record": {
+            "heading": "简体中文 changing-language select (touch)",
+            "quotation": "用方向键高亮“简体中文”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-select-wheel",
+          "record": {
+            "heading": "简体中文 changing-language select (wheel)",
+            "quotation": "用方向键高亮“简体中文”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-remote",
+          "record": {
+            "heading": "简体中文 changing-language confirm (remote)",
+            "quotation": "按屏幕侧键确认语言（遥控器 OK 键同样有效）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（遥控器 OK 键同样有效）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-touch",
+          "record": {
+            "heading": "简体中文 changing-language confirm (touch)",
+            "quotation": "按屏幕侧键确认语言（触屏 屏幕确认同样有效）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "touch",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（触屏 屏幕确认同样有效）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-changing-language-confirm-wheel",
+          "record": {
+            "heading": "简体中文 changing-language confirm (wheel)",
+            "quotation": "按屏幕侧键确认语言（手轮 手轮确认同样有效）。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "wheel",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（手轮 手轮确认同样有效）。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-restoring-captions-open-generic",
+          "record": {
+            "heading": "简体中文 restoring-captions open (generic)",
+            "quotation": "在字幕设置中打开“显示字幕”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "在字幕设置中打开“显示字幕”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-restoring-captions-enable-generic",
+          "record": {
+            "heading": "简体中文 restoring-captions enable (generic)",
+            "quotation": "选择“恢复字幕显示”。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "enable",
+            "instruction": "选择“恢复字幕显示”。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "zh-cn-restoring-captions-confirm-generic",
+          "record": {
+            "heading": "简体中文 restoring-captions confirm (generic)",
+            "quotation": "看到字幕重新出现后按确认。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "generic",
+            "stage": "restoring-captions",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "看到字幕重新出现后按确认。",
+            "track": "evening-guide"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 12
+    }
+  },
+  {
+    "action": "enable-caption-languages",
+    "data": {
+      "shelf": "caption-hall",
+      "selections": [
+        {
+          "language": "en",
+          "edition": "en-corrected-edition"
+        },
+        {
+          "language": "zh-cn",
+          "edition": "zh-final-edition"
+        },
+        {
+          "language": "ja",
+          "edition": "opening-edition"
+        },
+        {
+          "language": "ko",
+          "edition": "opening-edition"
+        },
+        {
+          "language": "fr",
+          "edition": "opening-edition"
+        },
+        {
+          "language": "de",
+          "edition": "opening-edition"
+        },
+        {
+          "language": "es",
+          "edition": "opening-edition"
+        },
+        {
+          "language": "ru",
+          "edition": "opening-edition"
+        }
+      ]
+    },
+    "expect": {
+      "count": 8
+    }
+  },
+  {
+    "action": "list-caption-languages",
+    "data": {
+      "shelf": "caption-hall"
+    },
+    "expect": {
+      "count": 8,
+      "activated_count": 8,
+      "all_complete": true
+    }
+  },
+  {
+    "action": "find-caption-control-playbook",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "channel": "audience-help",
+      "query": {
+        "words": "字幕 语言 遥控器",
+        "venue": "dawn-studio",
+        "screen": "seat-lcd7",
+        "control": "remote",
+        "stage": "changing-language",
+        "locale": "zh-cn",
+        "languages": [],
+        "firmware": 26
+      }
+    },
+    "expect": {
+      "edition": "zh-final-edition",
+      "decision": {
+        "state": "self_service_path",
+        "issuable": true,
+        "locale": "zh-cn",
+        "track": "evening-guide",
+        "fallback": false,
+        "instructions": [
+          {
+            "step": "open",
+            "instruction": "按遥控器上的字幕键打开字幕设置。"
+          },
+          {
+            "step": "select",
+            "instruction": "用方向键高亮“简体中文”。"
+          },
+          {
+            "step": "confirm",
+            "instruction": "按屏幕侧键确认语言（遥控器 OK 键同样有效）。"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "find-caption-control-playbook",
+    "data": {
+      "shelf": "caption-hall",
+      "actor": "caption-reader",
+      "channel": "audience-help",
+      "query": {
+        "words": "caption language remote",
+        "venue": "dawn-studio",
+        "screen": "seat-lcd7",
+        "control": "remote",
+        "stage": "changing-language",
+        "locale": "ja",
+        "languages": [],
+        "firmware": 26
+      }
+    },
+    "expect": {
+      "edition": "opening-edition",
+      "decision": {
+        "state": "self_service_path",
+        "issuable": true,
+        "locale": "ja",
+        "track": "evening-guide",
+        "fallback": false,
+        "instructions": [
+          {
+            "step": "open",
+            "instruction": "リモコンの字幕（CC）ボタンを押します。"
+          },
+          {
+            "step": "select",
+            "instruction": "方向キーで日本語を選びます。"
+          },
+          {
+            "step": "confirm",
+            "instruction": "リモコンの中央 OK ボタンで保存します。"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "zh-question-file",
+      "actor": "caption-reader",
+      "copy": "zh-receipt-old"
+    },
+    "error": 410
+  }
+]

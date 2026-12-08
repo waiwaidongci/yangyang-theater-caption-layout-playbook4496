@@ -7,7 +7,7 @@ import unicodedata
 
 from ..codec import payload_hash
 from ..errors import ServiceError
-from . import audiences, decisions, releases
+from . import audiences, decisions, languages, releases
 
 
 TOKEN = re.compile(r"[\u3400-\u9fff]|[^\W\u3400-\u9fff_]+", re.UNICODE)
@@ -41,51 +41,85 @@ def write(db, shelf, document, digest, payload):
                    ((shelf, document, digest, term, value) for term, value in sorted(vector(payload).items())))
 
 
-def _documents(db, shelf):
+def _documents(db, shelf, edition):
+    """All in-clock-window revisions referenced by one edition."""
     return db.execute("""SELECT d.* FROM edition_contents c JOIN document_revisions d
                          ON d.shelf=c.shelf AND d.document=c.document AND d.digest=c.digest
                          WHERE c.shelf=? AND c.edition=? AND d.starts<=? AND d.until>?
-                         ORDER BY c.document""", (shelf["id"], shelf["active"], shelf["clock"], shelf["clock"]))
+                         ORDER BY c.document""",
+                      (shelf["id"], edition, shelf["clock"], shelf["clock"])).fetchall()
+
+
+def _query_editions(db, shelf, query):
+    """Resolve each queried locale to its single serving edition.
+
+    The primary locale and its alternatives are distinct viewer languages;
+    each one is pinned independently (per-language rollout or the shelf's
+    global published key).  Returns ``(language, edition, source)`` rows in
+    query order with duplicates removed.
+    """
+    locales = []
+    for locale in (query["locale"], *query["languages"]):
+        if locale not in locales:
+            locales.append(locale)
+    return [(locale, *languages.resolve_edition(db, shelf, locale)) for locale in locales]
 
 
 def _lexical_scores(db, shelf, candidates, query_text):
     terms = sorted(set(words(query_text)))
     if not terms or not candidates:
         return {}
-    params = (shelf["id"], shelf["active"], *terms)
+    editions = sorted({record["pack_edition"] for _, record in candidates})
+    params = (shelf["id"], *editions, *terms)
+    edition_marks = ",".join("?" for _ in editions)
     marks = ",".join("?" for _ in terms)
-    results = db.execute(f"""SELECT t.document,t.term,t.weight FROM edition_contents c JOIN document_terms t
+    results = db.execute(f"""SELECT t.document,t.term,t.weight,c.edition AS pack_edition
+        FROM edition_contents c JOIN document_terms t
         ON t.shelf=c.shelf AND t.document=c.document AND t.digest=c.digest
-        WHERE c.shelf=? AND c.edition=? AND t.term IN ({marks})""", params)
-    visible = {record["document"] for _, record in candidates}
-    matched = [row for row in results if row["document"] in visible]
+        WHERE c.shelf=? AND c.edition IN ({edition_marks}) AND t.term IN ({marks})""", params)
+    visible = {(record["document"], record["pack_edition"]) for _, record in candidates}
+    matched = [row for row in results if (row["document"], row["pack_edition"]) in visible]
     df = Counter(row["term"] for row in matched)
     result = Counter()
     for row in matched:
-        result[row["document"]] += math.log1p(row["weight"]) * math.log1p(len(visible) / df[row["term"]])
+        result[(row["pack_edition"], row["document"])] += (
+            math.log1p(row["weight"]) * math.log1p(len(visible) / df[row["term"]]))
     return {key: round(value, 8) for key, value in result.items()}
 
 
 def candidates(db, shelf, reader, query):
     visible, redacted = [], False
     scored = []
-    for row in _documents(db, shelf):
-        record = dict(row) | {"payload": json.loads(row["record"])}
-        weight = decisions.relevance(query, record["payload"], shelf["clock"])
-        if weight is not None:
-            scored.append((weight, record))
+    # One strict slice per language: a language only ever reads its own
+    # pinned edition, and only documents tagged with that locale.  Rows from
+    # another edition can never be stitched into this language's answer.
+    for language, edition, _source in _query_editions(db, shelf, query):
+        if not edition:
+            continue
+        for row in _documents(db, shelf, edition):
+            record = dict(row) | {"payload": json.loads(row["record"]),
+                                  "pack_edition": edition}
+            if record["payload"].get("locale") != language:
+                continue
+            weight = decisions.relevance(query, record["payload"], shelf["clock"])
+            if weight is not None:
+                scored.append((weight, record))
     for weight, record in decisions.narrow(scored):
         if not reader.permits(record["scope"]):
             redacted = True
             continue
         visible.append((weight, record))
     lexical = _lexical_scores(db, shelf, visible, query["words"])
-    visible.sort(key=lambda item: (-item[0], -lexical.get(item[1]["document"], 0), item[1]["document"]))
+    visible.sort(key=lambda item: (-item[0],
+                                   -lexical.get((item[1]["pack_edition"], item[1]["document"]), 0),
+                                   item[1]["document"]))
     return visible, redacted, lexical
 
 
 def citation(record, shelf, reader, channel):
-    fields = {"document": record["document"], "edition": shelf["active"], "revision": record["digest"],
+    fields = {"document": record["document"],
+              "edition": record.get("pack_edition") or shelf["active"],
+              "revision": record["digest"],
               "heading": record["payload"]["heading"], "quotation": record["payload"]["quotation"]}
     return fields | {"reference": payload_hash(fields | {"shelf": shelf["id"], "actor": reader.actor,
                                                           "epoch": reader.epoch, "channel": channel})}
@@ -101,12 +135,16 @@ def answer(db, raw):
     request = normalize(raw)
     shelf = releases.head(db, request["shelf"])
     reader = audiences.require(db, shelf, request["actor"], request["channel"])
+    edition_map = {language: edition for language, edition, _source in _query_editions(db, shelf, request["query"])}
     visible, excluded, _ = candidates(db, shelf, reader, request["query"])
     decision, references = decisions.compile_answer(request["query"], visible, reader, request["channel"],
                                                     excluded, shelf["clock"])
     citations = [citation(record, shelf, reader, request["channel"]) for record in references]
-    core = {"edition": shelf["active"], "generation": shelf["generation"], "profile_epoch": reader.epoch,
-            "query": request["query"], "channel": request["channel"], "decision": decision, "citations": citations}
+    primary_edition = edition_map[request["query"]["locale"]] or shelf["active"]
+    core = {"edition": primary_edition, "language_editions": edition_map,
+            "generation": shelf["generation"], "profile_epoch": reader.epoch,
+            "query": request["query"], "channel": request["channel"], "decision": decision,
+            "citations": citations}
     return core | {"clock": shelf["clock"], "proof": payload_hash(core)}
 
 
@@ -134,8 +172,8 @@ def explain(db, data):
     shelf = releases.head(db, request["shelf"])
     reader = audiences.require(db, shelf, request["actor"], request["channel"])
     _, _, scores = candidates(db, shelf, reader, request["query"])
-    return {"edition": shelf["active"], "proof": current["proof"], "scores": [
-        {"document": item["document"], "weighted_lexical": scores.get(item["document"], 0)}
+    return {"edition": current["edition"], "proof": current["proof"], "scores": [
+        {"document": item["document"], "weighted_lexical": scores.get((item["edition"], item["document"]), 0)}
         for item in current["citations"]]}
 
 

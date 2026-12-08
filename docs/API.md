@@ -5,7 +5,15 @@
 | GET | /health | 数据库就绪状态与 WAL 模式 |
 | GET | /v1/actions | 可执行的业务动作名 |
 | POST | /v1/actions/{action} | 执行 JSON 对象并返回 result 及 replayed |
+| GET | /v1/caption-languages?shelf= | 八语种启用与完整性回读总表（`list-caption-languages`） |
+| GET | /v1/caption-languages/{language}?shelf= | 单语种当前版次与逐槽报告（`show-caption-language`） |
 | GET | /v1/audit?limit=25 | 最近已提交动作，limit 可取 1–100 |
+
+分语种滚转的动作契约与两条启用路径的代价见 [分语种启用与回读](LANGUAGE_ROLLOUT.md)。
+新动作包括 `register-caption-languages`、`list-caption-languages`、`show-caption-language`、
+`check-caption-language-pack`、`plan-caption-language-rollout`、
+`enable-caption-language`、`enable-caption-languages` 及一组兼容别名；它们同样走
+`POST /v1/actions/{action}`，入参校验与错误码约定不变。
 
 POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。错误返回
 `{"error":{"code":"…","message":"…"}}`。400 表示请求格式错误，404 表示路由或动作

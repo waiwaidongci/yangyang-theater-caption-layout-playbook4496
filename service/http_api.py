@@ -10,6 +10,12 @@ from .errors import ServiceError
 LOGGER = logging.getLogger(__name__)
 
 
+def _single_query(values, name):
+    if set(values) - {name} or len(values.get(name, [])) != 1 or not values[name][0]:
+        raise ServiceError(400, "invalid_query", f"Provide exactly one {name} query parameter")
+    return values[name][0]
+
+
 class ApiServer(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 32
@@ -73,6 +79,18 @@ class Handler(BaseHTTPRequestHandler):
             return 200, {"status": "ok", "journal": "wal"}
         if target.path == "/v1/actions":
             return 200, {"actions": sorted(app.actions)}
+        if target.path == "/v1/caption-languages":
+            values = parse_qs(target.query, max_num_fields=4, keep_blank_values=True)
+            shelf = _single_query(values, "shelf")
+            return 200, app.dispatch("list-caption-languages", {"shelf": shelf})[0]
+        language_parts = target.path.split("/")
+        if (len(language_parts) == 4 and language_parts[1:3] == ["v1", "caption-languages"]
+                and language_parts[3]):
+            values = parse_qs(target.query, max_num_fields=4, keep_blank_values=True)
+            shelf = _single_query(values, "shelf")
+            language = unquote(language_parts[3])
+            return 200, app.dispatch("show-caption-language",
+                                     {"shelf": shelf, "language": language})[0]
         if target.path == "/v1/audit":
             try:
                 values = parse_qs(target.query, max_num_fields=4, keep_blank_values=True)

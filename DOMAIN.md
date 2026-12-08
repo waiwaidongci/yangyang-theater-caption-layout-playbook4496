@@ -15,6 +15,9 @@
 | `find-caption-control-playbook` | 按 `words`、`venue`、`screen`、`control`、`stage`、`locale`、`languages`、`firmware` 检索当前证据并返回原文 |
 | `open-caption-layout-file`、`refine-evidence-question` | 保存首次问题，并按当前回合号提交追问 |
 | `prepare-evidence-copy`、`issue-evidence-copy` | 基于可交付回合生成摘要，签发前重新校对证明 |
+| `register-caption-languages`、`list-caption-languages`、`show-caption-language` | 登记八语种名册并回读各语种当前版次、完整性与缺槽 |
+| `check-caption-language-pack`、`plan-caption-language-rollout` | 校验单语种版次是否为完整一套；批量启用前只读预检 |
+| `enable-caption-language`、`enable-caption-languages` | 按语种原子启用一套完整版次；多语种整批先校验后统一切换 |
 
 资料架中的版次以已发布指针为准，同一草案保留当时的底稿与逐条验收结果。更正草案只替换或撤下指定来源，正常材料随版次继承。标题、原文和结构化条件进带权倒排，候选按业务匹配度、词项分值和来源编号排序。公开引文返回文档版本和读者的引用指印。任何新发布或权限纪元变化都会使旧版证明失效。
 
@@ -32,3 +35,7 @@
 - 备用语言只能整套采用，不能与首选语言混拼。
 - 同一语言同一发布线的等精度步骤冲突时提示引座员。
 - 更正发布后旧接收凭证失效。
+- 分语种启用后，每个语种只读取自己锁定的一套完整版次；未启用语种仍读货架全局旧指针，任何语种都不得跨版拼补。
+- 语种启用前必须通过双阶段六槽位完整性与同控件冲突校验；校验或 CAS 失败时该语种保留旧版，同批其他语种在批量动作中也不切换。
+- 语种切换只改该语种指针：其他已启用语种、受众纪元、审计与回执不得误删；该语种旧回执随切换停发，其余语种仍可签发。
+- 已齐语种可先行启用，也可等八语种齐后统一启用；后者的代价是已齐语种（如演前英文更正）必须等待未齐语种，等待期内观众仍按旧键观看。

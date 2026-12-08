@@ -17,6 +17,28 @@ python3 -m service --db state/live.sqlite3 serve
 
 使用 Python 3.11.2。已有 pytest 的环境也可以运行 `pytest -q`。`demo` 读取 `fixtures/demo.json` 并校验每一步的响应。首次演示使用新的 SQLite 路径，下一次完整演示可换一个路径。每个业务动作都是 CLI 子命令，可用 `--input` 接收 JSON 文件或标准输入。`snapshot` 如遇同名目标会返回结构化冲突，`inspect-snapshot --sha256` 可核对预期摘要。
 
+## 分语种启用与回读
+
+八语种、96 条资料的演前滚转场景（英文更正已齐、中文校对未完成、英文观众仍读旧键）由
+`fixtures/language-rollout.json` 驱动，31 步全部校验响应与预期错误码：
+
+```sh
+python3 scripts/generate_language_fixture.py
+python3 -m service --db state/language-rollout.sqlite3 \
+  demo --scenario fixtures/language-rollout.json
+python3 -m service --db state/language-rollout.sqlite3 \
+  list-caption-languages --json '{"shelf":"caption-hall"}'
+```
+
+服务在全局版次发布之外增加 `enable-caption-language`（单语种原子启用）、
+`enable-caption-languages`（多语种整批原子统一启用）、`list-caption-languages` 与
+`show-caption-language`（回读，另有 `GET /v1/caption-languages` 路由）、
+`check-caption-language-pack`（完整性校验）和 `plan-caption-language-rollout`（只读预检）。
+每个语种只读取自己锁定的一套完整版次，不能跨版拼补；切换失败该语种保留旧版，其他已启用
+语种与回执不被误删；语种切换后其旧回执停发，其余语种仍可签发。先启用已齐语种与八语种齐
+后统一启用两条路径的操作、原子性约定与各自代价见
+[docs/LANGUAGE_ROLLOUT.md](docs/LANGUAGE_ROLLOUT.md)。
+
 ## 容器运行
 
 ```sh
@@ -46,12 +68,14 @@ service/             业务服务包
     decisions.py       Use structured domain evidence and preserve exact quoted provenance.
     desk.py            Capture follow-up questions and enforce reviewed handoff state transitions.
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
+    languages.py       Per-language edition activation, completeness gates, atomic switch and readback.
     releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
-tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
-docs/                API、运维与业务操作步骤
+tests/               领域规则、持久化、HTTP 与 CLI 的回归测试（含 96 条/8 语种滚转数据助手）
+fixtures/            演示步骤及可复用业务示例输入（含 language-rollout.json 八语种滚转场景）
+docs/                API、运维与业务操作步骤（含 LANGUAGE_ROLLOUT.md 分语种滚转指南）
 examples/            可执行的 HTTP 请求样例
+scripts/             场景夹具生成脚本
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
 requirements.txt     依赖清单
@@ -62,5 +86,6 @@ Makefile             test、demo 和 run 快捷命令
 ## 操作资料
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
+- [分语种启用与回读（八语种滚转、两条路径与代价）](docs/LANGUAGE_ROLLOUT.md)与[滚转示例请求](examples/language-rollout.http)
 - [端到端演示](docs/SCENARIO.md)
 - [备份与恢复](docs/OPERATIONS.md)

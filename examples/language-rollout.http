@@ -1,0 +1,118 @@
+@base = http://127.0.0.1:19819
+
+# 先准备 96 条资料 / 8 语种的叙述数据库：
+#   python3 -m service --db state/language-rollout.sqlite3 \
+#     demo --scenario fixtures/language-rollout.json
+# 再启动服务：
+#   SEARCH_DB=state/language-rollout.sqlite3 python3 -m service serve --port 19819
+
+### 1. 八语种启用与完整性回读（GET 只读路由）
+GET {{base}}/v1/caption-languages?shelf=caption-hall
+
+### 2. 单语种回读：英文当前锁定的版次与逐槽报告
+GET {{base}}/v1/caption-languages/en?shelf=caption-hall
+
+### 3. 动作发现（新动作均在列表中）
+GET {{base}}/v1/actions
+
+### 4. 登记八语种名册（只 upsert，不删除既有语种）
+POST {{base}}/v1/actions/register-caption-languages
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "languages": [
+    {"language": "zh-cn", "name": "简体中文"},
+    {"language": "en", "name": "English"},
+    {"language": "ja", "name": "日本語"},
+    {"language": "ko", "name": "한국어"},
+    {"language": "fr", "name": "Français"},
+    {"language": "de", "name": "Deutsch"},
+    {"language": "es", "name": "Español"},
+    {"language": "ru", "name": "Русский"}
+  ]
+}
+
+### 5. 只校验英文更正包是否为完整一套，不切换
+POST {{base}}/v1/actions/check-caption-language-pack
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "language": "en",
+  "edition": "en-corrected-edition"
+}
+
+### 6. 路径 A：先启用已齐的英文（CAS 期望当前仍是旧键）
+POST {{base}}/v1/actions/enable-caption-language
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "language": "en",
+  "edition": "en-corrected-edition",
+  "expected_edition": "opening-edition"
+}
+
+### 7. 切换后英文观众读到更正文案，且引用全部来自新版次
+POST {{base}}/v1/actions/find-caption-control-playbook
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "actor": "caption-reader",
+  "channel": "audience-help",
+  "query": {
+    "words": "caption language remote",
+    "venue": "dawn-studio",
+    "screen": "seat-lcd7",
+    "control": "remote",
+    "stage": "changing-language",
+    "locale": "en",
+    "languages": [],
+    "firmware": 26
+  }
+}
+
+### 8. 中文未齐草案：预检会逐语种列出缺槽（只读，不写指针）
+POST {{base}}/v1/actions/plan-caption-language-rollout
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "selections": [
+    {"language": "en", "edition": "en-corrected-edition"},
+    {"language": "zh-cn", "edition": "zh-reproof-edition"}
+  ]
+}
+
+### 9. 强行启用未齐中文 -> 422 language_pack_incomplete，中文保留旧版
+POST {{base}}/v1/actions/enable-caption-language
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "language": "zh-cn",
+  "edition": "zh-reproof-edition"
+}
+
+### 10. 路径 B：八语种齐后整批原子统一启用（任一不齐则整批拒绝）
+POST {{base}}/v1/actions/enable-caption-languages
+Content-Type: application/json
+
+{
+  "shelf": "caption-hall",
+  "selections": [
+    {"language": "en", "edition": "en-corrected-edition"},
+    {"language": "zh-cn", "edition": "zh-final-edition"},
+    {"language": "ja", "edition": "opening-edition"},
+    {"language": "ko", "edition": "opening-edition"},
+    {"language": "fr", "edition": "opening-edition"},
+    {"language": "de", "edition": "opening-edition"},
+    {"language": "es", "edition": "opening-edition"},
+    {"language": "ru", "edition": "opening-edition"}
+  ]
+}
+
+### 11. 统一启用后再次回读：activated_count=8、all_complete=true
+GET {{base}}/v1/caption-languages?shelf=caption-hall
